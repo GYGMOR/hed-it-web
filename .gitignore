@@ -1,38 +1,54 @@
-# Dependencies
-node_modules
-.pnp
-.pnp.js
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Build
-dist
-dev-dist
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Env
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# testing
+/coverage
 
-# Logs
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# Editor
-.vscode
-.idea
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
 
-# OS
-.DS_Store
-Thumbs.db
+# logs
+logs
+*.log
 
-# Datenbank-Dumps nie committen (würden öffentlich ausgeliefert)
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# lokale Claude-Konfiguration
+.claude/
+
+# Datenbank-Dumps nie committen (alles in public/ wird öffentlich ausgeliefert)
 dump*
 *.dump
 *.sql

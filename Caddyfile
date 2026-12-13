@@ -1,19 +1,59 @@
 :80 {
-    root * /usr/share/caddy
+	root * /usr/share/caddy
+	encode zstd gzip
 
-    # API Weiterleitung
-    handle /api/* {
-        reverse_proxy app:3001
-    }
+	# API Weiterleitung (ERP-Backend: Login, Kundenportal, Stripe, Anfragen)
+	handle /api/* {
+		reverse_proxy app:3001
+	}
 
-    # Uploads Weiterleitung
-    handle /uploads/* {
-        reverse_proxy app:3001
-    }
+	# Uploads Weiterleitung
+	handle /uploads/* {
+		reverse_proxy app:3001
+	}
 
-    # Alles andere (Webseite)
-    handle {
-        file_server
-        try_files {path} /index.html
-    }
+	# Adressen der bisherigen Website (auch Links in E-Mails aus dem ERP) → neue Seiten
+	@resetPassword path /reset-password /reset-password/
+	redir @resetPassword /de/portal/reset-password/?{query} 302
+	redir /login /de/portal/login/ 301
+	redir /register /de/portal/register/ 301
+	redir /forgot-password /de/portal/forgot-password/ 301
+	redir /portal /de/portal/ 301
+	redir /portal/offers /de/portal/proposals/ 301
+	redir /portal/contracts /de/portal/contracts/ 301
+	redir /portal/tickets /de/portal/tickets/ 301
+	redir /portal/invoices /de/portal/invoices/ 301
+	redir /portal/settings /de/portal/account/ 301
+	redir /services /de/services/ 301
+	redir /references /de/references/ 301
+	redir /calculator /de/estimator/ 301
+	redir /configurator /de/estimator/ 301
+	redir /support /de/services/support/ 301
+	redir /contact /de/contact/ 301
+	redir /impressum /de/imprint/ 301
+	redir /privacy /de/privacy/ 301
+	redir /agb /de/agb/ 301
+
+	# Vorschaubilder ohne Dateiendung als PNG ausliefern
+	@og path */opengraph-image */opengraph-image-* /apple-icon
+	header @og Content-Type image/png
+
+	# Unveränderliche Dateien lange zwischenspeichern
+	@immutable path /_next/static/* /fonts/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# Alles andere (Webseite, statischer Export)
+	handle {
+		try_files {path} {path}/index.html {path}.html
+		file_server
+	}
+
+	# Eigene 404-Seite
+	handle_errors {
+		@notFound expression {err.status_code} == 404
+		handle @notFound {
+			rewrite * /404.html
+			file_server
+		}
+	}
 }

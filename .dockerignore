@@ -1,6 +1,12 @@
 node_modules
-npm-debug.log
-dist
+.next
+out
 .git
-.env
+.github
+.claude
+.env*
+!.env.example
+npm-debug.log
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store

@@ -31,3 +31,9 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Datenbank-Dumps nie committen (würden öffentlich ausgeliefert)
+dump*
+*.dump
+*.sql
+*.sql.gz

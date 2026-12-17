@@ -2,6 +2,22 @@
 	root * /usr/share/caddy
 	encode zstd gzip
 
+	# SEO: nur eine Adresse pro Seite (kein Duplicate Content)
+	@www host www.hed-it.ch
+	redir @www https://hed-it.ch{uri} 301
+
+	# Startseite direkt auf Deutsch (statt Sprachweiche per JavaScript)
+	redir / /de/ 301
+
+	# Seiten ohne abschliessenden Slash auf die kanonische Adresse umleiten (/de/services → /de/services/)
+	@noSlash {
+		not path */
+		not path */*.*
+		not path /api/* /uploads/*
+		file {path}/index.html
+	}
+	redir @noSlash {path}/{?query} 301
+
 	# API Weiterleitung (ERP-Backend: Login, Kundenportal, Stripe, Anfragen)
 	handle /api/* {
 		reverse_proxy app:3001

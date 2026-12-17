@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { Wordmark } from "@/components/brand/Logo";
+import JsonLd from "@/components/seo/JsonLd";
 import { themeScript } from "@/components/ui/ThemeToggle";
 import { getDictionary } from "@/content";
 import { fontVars } from "@/lib/fonts";
 import { hasLocale, htmlLang, localePath, locales, ogLocale } from "@/lib/i18n";
+import { graph, organizationLd, websiteLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     authors: [{ name: site.name, url: site.url }],
     alternates: {
       canonical: localePath(lang),
-      languages: { "de-CH": localePath("de"), en: localePath("en"), "x-default": "/" },
+      languages: { "de-CH": localePath("de"), en: localePath("en"), "x-default": localePath("de") },
     },
     openGraph: {
       type: "website",
@@ -39,6 +41,21 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     },
     twitter: { card: "summary_large_image", title: t.meta.siteTitle, description: t.meta.siteDescription },
     formatDetection: { telephone: false, email: false, address: false },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    ...(site.verification.google || site.verification.bing
+      ? {
+          verification: {
+            ...(site.verification.google ? { google: site.verification.google } : {}),
+            ...(site.verification.bing ? { other: { "msvalidate.01": site.verification.bing } } : {}),
+          },
+        }
+      : {}),
+    other: {
+      "geo.region": `CH-${site.address.canton}`,
+      "geo.placename": site.address.city,
+      "geo.position": `${site.geo.lat};${site.geo.lng}`,
+      ICBM: `${site.geo.lat}, ${site.geo.lng}`,
+    },
   };
 }
 
@@ -56,29 +73,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: site.name,
-    url: site.url,
-    email: site.email,
-    logo: `${site.url}/icon.svg`,
-    description: t.meta.siteDescription,
-    founder: { "@type": "Person", name: site.owner },
-    ...(site.phone ? { telephone: site.phone } : {}),
-    address: {
-      "@type": "PostalAddress",
-      ...(site.address.street ? { streetAddress: site.address.street } : {}),
-      postalCode: site.address.zip,
-      addressLocality: site.address.city,
-      addressRegion: site.address.canton,
-      addressCountry: site.address.country,
-    },
-    areaServed: "CH",
-    knowsLanguage: ["de", "en"],
-    ...(site.uid ? { identifier: site.uid } : {}),
-    makesOffer: t.services.list.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.short } })),
-  };
+  const jsonLd = graph(organizationLd(lang, t), websiteLd(lang));
 
   return (
     <html lang={htmlLang[lang]} className={fontVars} suppressHydrationWarning>
@@ -99,7 +94,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
           {t.nav.skip}
         </a>
         <MotionProvider>{children}</MotionProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       </body>
     </html>
   );

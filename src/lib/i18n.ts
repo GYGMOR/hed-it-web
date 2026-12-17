@@ -13,6 +13,8 @@ export function localePath(lang: Locale, path = ""): string {
 
 /** Tauscht die Sprache im aktuellen Pfad aus. */
 export function switchLocalePath(pathname: string, target: Locale): string {
+  // Ratgeber-Artikel gibt es nur auf Deutsch → auf Englisch zur Übersicht
+  if (target !== "de" && /^\/de\/ratgeber\/[^/]+\/?$/.test(pathname)) return `/${target}/ratgeber/`;
   const replaced = pathname.replace(/^\/(de|en)(?=\/|$)/, `/${target}`);
   const withLocale = replaced === pathname && !/^\/(de|en)(\/|$)/.test(pathname) ? `/${target}${pathname}` : replaced;
   return withLocale.endsWith("/") ? withLocale : `${withLocale}/`;

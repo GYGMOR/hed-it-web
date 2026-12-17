@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, graph, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import CtaSection from "@/components/sections/CtaSection";
 import PageHero from "@/components/sections/PageHero";
 import ReferencesGrid from "@/components/sections/References";
 import Testimonials from "@/components/sections/Testimonials";
 import { getDictionary } from "@/content";
-import { hasLocale, localePath } from "@/lib/i18n";
+import { hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/references">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return {
-    title: t.meta.referencesTitle,
-    description: t.meta.referencesDescription,
-    alternates: { canonical: localePath(lang, "references"), languages: { "de-CH": localePath("de", "references"), en: localePath("en", "references") } },
-  };
+  return pageMeta({ lang, path: "references", title: t.meta.referencesTitle, description: t.meta.referencesDescription });
 }
 
 export default async function ReferencesPage({ params }: PageProps<"/[lang]/references">) {
@@ -37,6 +35,7 @@ export default async function ReferencesPage({ params }: PageProps<"/[lang]/refe
       <Testimonials t={t.testimonials} />
 
       <CtaSection lang={lang} t={t.cta} />
+      <JsonLd data={graph(breadcrumbLd(lang, t.nav.home, [{ name: t.nav.references, path: "references" }]))} />
     </>
   );
 }

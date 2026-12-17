@@ -11,7 +11,10 @@ import { IconCheck } from "@/components/ui/Icons";
 import Photo from "@/components/ui/Photo";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { getDictionary, serviceSlugs } from "@/content";
+import { guides } from "@/content/guides";
 import { hasLocale, localePath, locales } from "@/lib/i18n";
+import { breadcrumbLd, graph, pageMeta, serviceLd } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const dynamicParams = false;
 
@@ -24,14 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   if (!hasLocale(lang)) return {};
   const s = getDictionary(lang).services.list.find((x) => x.slug === slug);
   if (!s) return {};
-  return {
-    title: s.title,
-    description: s.metaDescription,
-    alternates: {
-      canonical: localePath(lang, `services/${slug}`),
-      languages: { "de-CH": localePath("de", `services/${slug}`), en: localePath("en", `services/${slug}`) },
-    },
-  };
+  return pageMeta({ lang, path: `services/${slug}`, title: s.seoTitle, description: s.metaDescription });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/services/[slug]">) {
@@ -46,10 +42,11 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/s
   const idx = list.findIndex((x) => x.slug === s.slug);
   const others = [1, 2, 3].map((k) => list[(idx + k) % list.length]);
   const calculable = s.slug === "web" || s.slug === "cloud";
+  const guide = guides.find((g) => g.service === s.slug);
 
   return (
     <>
-      <PageHero eyebrow={`${s.number} · ${s.title}`} title={s.heroTitle} text={s.intro}>
+      <PageHero eyebrow={s.seoEyebrow} title={s.heroTitle} text={s.intro}>
         <ButtonLink href={localePath(lang, "contact")} size="lg">
           {t.nav.cta}
         </ButtonLink>
@@ -115,6 +112,30 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/s
         </div>
       </section>
 
+      {/* Lokal + Ratgeber (interne Verlinkung für die lokale Suche) */}
+      <section className="bg-surface pt-28 sm:pt-36">
+        <div className={`container-x grid gap-5 ${guide && lang === "de" ? "md:grid-cols-2" : ""}`}>
+          <Link href={localePath(lang, "webdesign-aargau")} className="group flex items-center justify-between gap-6 rounded-[24px] bg-mist p-7 sm:p-9">
+            <span>
+              <span className="text-gradient block text-sm font-semibold">{d.local.label}</span>
+              <span className="mt-1.5 block text-[1.35rem] font-bold tracking-[-0.03em]">{d.local.title}</span>
+              <span className="mt-2 block leading-relaxed text-ink-soft">{d.local.text}</span>
+            </span>
+            <Chevron className="shrink-0 text-ink-mute transition-transform group-hover:translate-x-0.5" />
+          </Link>
+          {guide && lang === "de" && (
+            <Link href={localePath(lang, `ratgeber/${guide.slug}`)} className="group flex items-center justify-between gap-6 rounded-[24px] bg-mist p-7 sm:p-9">
+              <span>
+                <span className="text-gradient block text-sm font-semibold">{d.guideLabel}</span>
+                <span className="mt-1.5 block text-[1.35rem] font-bold tracking-[-0.03em]">{guide.title}</span>
+                <span className="mt-2 block leading-relaxed text-ink-soft">{guide.description}</span>
+              </span>
+              <Chevron className="shrink-0 text-ink-mute transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          )}
+        </div>
+      </section>
+
       {/* Weitere Leistungen */}
       <section className="bg-surface py-28 sm:py-36">
         <div className="container-x">
@@ -144,6 +165,16 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/s
       </section>
 
       <CtaSection lang={lang} t={t.cta} />
+
+      <JsonLd
+        data={graph(
+          serviceLd(lang, s),
+          breadcrumbLd(lang, t.nav.home, [
+            { name: t.nav.services, path: "services" },
+            { name: s.title, path: `services/${s.slug}` },
+          ]),
+        )}
+      />
     </>
   );
 }

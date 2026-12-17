@@ -7,6 +7,8 @@ const services: Service[] = [
     number: "01",
     title: "Webentwicklung",
     heroTitle: "Webseiten,\n*die performen.*",
+    seoTitle: "Webseite erstellen lassen im Aargau – ab CHF 1’500",
+    seoEyebrow: "Webdesign & Webentwicklung im Aargau",
     short: "Massgeschneiderte Webseiten und Web-Apps mit React und Next.js: schnell, sicher und auf jedem Gerät makellos.",
     intro:
       "Von der Landing Page bis zum komplexen Portal: Wir entwickeln Webseiten und Web-Applikationen mit sauberem Code, kurzen Ladezeiten und einem Design, das zu Ihrer Marke passt. Keine Baukasten-Lösung, sondern Handarbeit mit modernsten Frameworks.",
@@ -32,13 +34,15 @@ const services: Service[] = [
     ],
     tools: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "Vite", "PostgreSQL", "Stripe"],
     metaDescription:
-      "Webentwicklung von hed-it aus Seengen (AG): massgeschneiderte Webseiten, Web-Apps und Webshops mit React und Next.js. Festpreise ab CHF 1’500.",
+      "Webseite erstellen lassen im Aargau: massgeschneiderte Webseiten, Webshops und Web-Apps von hed-it aus Seengen. Schnell, mobil, SEO-optimiert – ab CHF 1’500.",
   },
   {
     slug: "cloud",
     number: "02",
     title: "Cloud & Hosting",
     heroTitle: "Ihre Infrastruktur.\n*Sorgenfrei betrieben.*",
+    seoTitle: "Webhosting & Microsoft 365 für KMU in der Schweiz",
+    seoEyebrow: "Webhosting, Cloud & Microsoft 365 für KMU",
     short: "Managed Hosting auf Hetzner, Microsoft 365 und E-Mail: eingerichtet, überwacht und gesichert.",
     intro:
       "Skalierbare Infrastruktur auf Servern in der Schweiz und in Deutschland. Wir richten ein, überwachen und halten Ihre Cloud am Laufen, damit Sie sich nicht darum kümmern müssen.",
@@ -71,6 +75,8 @@ const services: Service[] = [
     number: "03",
     title: "SEO & Sichtbarkeit",
     heroTitle: "Gefunden werden.\n*Von den Richtigen.*",
+    seoTitle: "SEO Aargau: Bei Google & Google Maps gefunden werden",
+    seoEyebrow: "SEO & lokale Suchmaschinenoptimierung",
     short: "Technisches SEO, Inhalte und Core Web Vitals, damit Sie bei Google gefunden werden.",
     intro:
       "Was nützt die schönste Webseite, wenn niemand sie findet? Wir sorgen dafür, dass Sie bei Google sichtbar sind, technisch und inhaltlich, und zeigen Ihnen jeden Monat, was es bringt.",
@@ -103,6 +109,8 @@ const services: Service[] = [
     number: "04",
     title: "IT-Security",
     heroTitle: "Sicherheit,\n*bevor etwas passiert.*",
+    seoTitle: "IT-Sicherheit für KMU im Aargau: Audits & Schutz",
+    seoEyebrow: "IT-Sicherheit & Datenschutz für KMU",
     short: "Audits, Zugriffsschutz, Monitoring und revDSG-Compliance: Wir schliessen Lücken, bevor sie jemand findet.",
     intro:
       "Cyberangriffe treffen auch KMU. Wir analysieren Ihre digitalen Werte, schliessen Lücken und richten Monitoring ein, bevor etwas passiert. Verständlich erklärt und pragmatisch umgesetzt.",
@@ -135,6 +143,8 @@ const services: Service[] = [
     number: "05",
     title: "IT-Beratung & Support",
     heroTitle: "Persönlich beraten.\n*Schnell geholfen.*",
+    seoTitle: "IT-Support für KMU im Aargau – Antwort in < 4 Std.",
+    seoEyebrow: "IT-Support & IT-Beratung im Aargau",
     short: "IT-Strategie, Software-Auswahl, Schulungen und Support per Ticket, ohne Agentur-Overhead.",
     intro:
       "Persönliche IT-Beratung ohne Agentur-Overhead. Sie bekommen direkte Antworten, einen klaren Plan und jemanden, der auch nach dem Projekt erreichbar ist, mit einer Reaktionszeit von unter vier Stunden.",
@@ -167,6 +177,8 @@ const services: Service[] = [
     number: "06",
     title: "Mobile & Apps",
     heroTitle: "Apps, die sich\n*nativ anfühlen.*",
+    seoTitle: "App-Entwicklung Schweiz: Apps für iOS & Android",
+    seoEyebrow: "App-Entwicklung für iOS & Android",
     short: "Apps für iOS und Android mit React Native: eine Codebasis, zwei Plattformen.",
     intro:
       "Mobile first ist kein Trend mehr, sondern Standard. Wir entwickeln Apps für iOS und Android, die sich anfühlen wie native Anwendungen, und begleiten Sie bis in den App Store.",
@@ -588,26 +600,31 @@ const agb: LegalSection[] = [
 
 const de = {
   meta: {
-    siteTitle: "hed-it – Webentwicklung, Cloud & IT-Support aus Seengen (AG)",
+    siteTitle: "Webdesign & IT-Support im Aargau – hed-it, Seengen",
     siteDescription:
-      "hed-it aus Seengen im Kanton Aargau: massgeschneiderte Webseiten und Web-Apps, Cloud & Hosting, SEO, IT-Security und persönlicher IT-Support. Festpreise, Schweizer Qualität.",
-    servicesTitle: "Leistungen",
+      "Webseite erstellen lassen, Hosting & IT-Support für KMU im Aargau – von hed-it aus Seengen am Hallwilersee. Festpreise ab CHF 1’500, Antwort in unter 4 Std.",
+    servicesTitle: "Leistungen & Preise: Webdesign, Hosting, IT-Support",
     servicesDescription:
-      "Webentwicklung, Cloud & Hosting, SEO, IT-Security, IT-Beratung & Support sowie Mobile Apps: alle Leistungen und Festpreise von hed-it im Überblick.",
-    referencesTitle: "Referenzen",
-    referencesDescription: "Ausgewählte Projekte von hed-it: Webshops, Firmenwebseiten und Web-Apps für Schweizer Unternehmen.",
-    aboutTitle: "Über uns",
-    aboutDescription: "hed-it ist ein inhabergeführtes IT-Unternehmen aus Seengen im Kanton Aargau. Persönlich, lokal, schweizweit.",
-    contactTitle: "Kontakt",
-    contactDescription: "Kostenloses Erstgespräch mit hed-it in Seengen (AG): Erzählen Sie uns von Ihrem Projekt. Wir melden uns persönlich bei Ihnen.",
+      "Webdesign, Webhosting, SEO, IT-Sicherheit, IT-Support und Apps für Schweizer KMU – alle Leistungen mit transparenten Festpreisen. hed-it, Seengen (AG).",
+    referencesTitle: "Referenzen: Webseiten & Webshops aus der Schweiz",
+    referencesDescription: "Webshops, Firmenwebseiten und Web-Apps, die hed-it für Schweizer KMU umgesetzt hat – mit Live-Links und Kundenstimmen. Jetzt ansehen.",
+    aboutTitle: "Über hed-it – IT-Firma aus Seengen am Hallwilersee",
+    aboutDescription: "hed-it ist ein inhabergeführtes IT-Unternehmen aus Seengen (AG): Webdesign, Hosting und IT-Support – persönlich, lokal im Aargau und schweizweit.",
+    contactTitle: "Kontakt & Offerte – hed-it in Seengen (AG)",
+    contactDescription: "Kostenloses Erstgespräch mit hed-it, Kesslergasse 6, 5707 Seengen: Webseite, Hosting oder IT-Support anfragen. Antwort innert 24 Stunden.",
     imprintTitle: "Impressum",
-    privacyTitle: "Datenschutz",
+    privacyTitle: "Datenschutzerklärung",
     agbTitle: "AGB",
-    agbDescription: "Allgemeine Geschäftsbedingungen von hed-it.",
-    estimatorTitle: "Festpreis-Kalkulator",
-    estimatorDescription: "Konfigurieren Sie Ihr Webprojekt und sehen Sie den Festpreis live: Webseite, Webshop oder Web-App inklusive Hosting und Wartung.",
-    checkTitle: "Website-Check",
-    checkDescription: "Kostenloser Website-Check: Ladezeit, Mobile-Tauglichkeit, SEO und Barrierefreiheit Ihrer Website in Sekunden prüfen.",
+    agbDescription: "Allgemeine Geschäftsbedingungen von hed-it, Seengen (AG): Leistungen, Preise, Zahlung, Nutzungsrechte und Gewährleistung.",
+    estimatorTitle: "Was kostet eine Webseite? Festpreis-Rechner",
+    estimatorDescription: "Was kostet eine Webseite in der Schweiz? Landing Page, Firmenwebseite oder Webshop konfigurieren und den Festpreis sofort sehen – inkl. Hosting.",
+    checkTitle: "Website-Check kostenlos: Ladezeit & SEO testen",
+    checkDescription: "Kostenloser Website-Check: Ladezeit, Mobile-Tauglichkeit, SEO und Barrierefreiheit Ihrer Webseite in Sekunden prüfen – mit Google-Messwerten.",
+    regionTitle: "Webdesign Aargau – Webseiten & IT aus Seengen",
+    regionDescription:
+      "Webdesign, Webhosting und IT-Support für KMU im Aargau: Seengen, Lenzburg, Wohlen, Seon, Aarau und das ganze Seetal. Persönlich vor Ort, Festpreise ab CHF 1’500.",
+    guidesTitle: "Ratgeber: Webseite, SEO & IT für KMU",
+    guidesDescription: "Praxiswissen für Schweizer KMU: Was eine Webseite kostet, revDSG-Checkliste, Google Unternehmensprofil und mehr – verständlich erklärt von hed-it.",
   },
   nav: {
     home: "Start",
@@ -657,7 +674,7 @@ const de = {
     hero: {
       meta: ["IT-Partner für KMU", "Seengen, Kanton Aargau"],
       title: "IT, die einfach\n*funktioniert.*",
-      srTitle: "hed-it – Webentwicklung, Cloud und IT-Support aus Seengen: ",
+      srTitle: "hed-it – Webdesign, Webentwicklung & IT-Support im Aargau: ",
       text: "Herausragende Webentwicklung, skalierbare Cloud-Lösungen und erstklassiger Support. Wir begleiten Sie von der ersten Idee bis zum stabilen Betrieb, persönlich und zum Festpreis.",
       primary: "Projekt kalkulieren",
       secondary: "Unsere Leistungen",
@@ -807,7 +824,7 @@ const de = {
   },
   services: {
     page: {
-      eyebrow: "Alles aus einer Hand",
+      eyebrow: "Webdesign, Hosting & IT-Support im Aargau",
       title: "Unsere\n*Dienstleistungen.*",
       text: "Von der ersten Idee bis zum laufenden Betrieb: digitale Exzellenz für Schweizer Unternehmen.",
       combineLabel: "Zusammenspiel",
@@ -828,12 +845,18 @@ const de = {
       back: "Alle Leistungen",
       price: "Preis",
       calculate: "Kalkulieren",
+      local: {
+        label: "Lokal im Aargau",
+        title: "Persönlich vor Ort im Aargau",
+        text: "Aus Seengen betreuen wir KMU im Seetal, in Lenzburg, Wohlen, Seon, Aarau und der ganzen Region.",
+      },
+      guideLabel: "Ratgeber",
     },
     list: services,
   },
   references: {
     page: {
-      eyebrow: "Portfolio",
+      eyebrow: "Webdesign-Referenzen aus der Schweiz",
       title: "Unsere\n*Referenzen.*",
       text: "Wir verwandeln Visionen in digitale Realität. Entdecken Sie eine Auswahl unserer neuesten Projekte.",
     },
@@ -843,7 +866,7 @@ const de = {
   },
   about: {
     hero: {
-      eyebrow: "Über uns",
+      eyebrow: "Über hed-it · IT-Firma aus Seengen (AG)",
       title: "Inhabergeführt.\n*Persönlich.*",
       text: "hed-it ist ein IT-Unternehmen aus Seengen im Kanton Aargau. Wir begleiten Unternehmen, Vereine und Privatpersonen von der ersten Idee bis zum stabilen Betrieb: persönlich, lokal und schweizweit.",
       imageAlt: "Team arbeitet gemeinsam an einem Computer in einem hellen Büro",
@@ -896,7 +919,7 @@ const de = {
       mailSubject: "Terminanfrage Erstgespräch",
     },
     hero: {
-      eyebrow: "Kontakt",
+      eyebrow: "Kontakt · hed-it in Seengen (AG)",
       title: "Kontaktieren\n*Sie uns.*",
       text: "Wir freuen uns darauf, von Ihrem Projekt zu hören. Ob erste Idee oder konkretes Vorhaben: Wir melden uns persönlich bei Ihnen.",
     },
@@ -952,7 +975,7 @@ const de = {
     agb: { eyebrow: "Rechtliches", title: "Allgemeine Geschäfts­bedingungen", updated: "Gültig ab 1. Januar 2025 · Stand: Dezember 2026 · Schweizer Recht", sections: agb },
   },
   estimator: {
-    eyebrow: "Kostenlos & unverbindlich",
+    eyebrow: "Webseite Kosten · kostenloser Festpreis-Rechner",
     title: "Ihr Festpreis-\n*Kalkulator.*",
     text: "Konfigurieren Sie Ihr Projekt, der Preis wird live berechnet. Keine versteckten Kosten, mit Festpreisgarantie.",
     sections: {
@@ -1021,7 +1044,7 @@ const de = {
     pdfDate: "Erstellt am",
   },
   check: {
-    eyebrow: "Website-Check",
+    eyebrow: "Kostenloser Website-Check · SEO & Ladezeit",
     title: "Wie gut ist\n*Ihre Website?*",
     text: "Geben Sie Ihre Web-Adresse ein. Wir messen Ladezeit, Mobile-Tauglichkeit, SEO und Barrierefreiheit mit den Werkzeugen von Google.",
     placeholder: "ihre-firma.ch",
@@ -1060,6 +1083,8 @@ const de = {
     rights: "Alle Rechte vorbehalten.",
     localTime: "Ortszeit Seengen",
     country: "Schweiz",
+    region: "Webdesign Aargau",
+    guides: "Ratgeber",
   },
   notFound: {
     title: "Seite\n*nicht gefunden.*",

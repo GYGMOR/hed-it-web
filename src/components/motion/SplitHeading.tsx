@@ -14,6 +14,9 @@ type Props = {
   trigger?: "mount" | "view";
   stagger?: number;
   srPrefix?: string;
+  /** Sichtbare Dachzeile innerhalb der Überschrift (z. B. Keyword für SEO) */
+  eyebrow?: string;
+  eyebrowClassName?: string;
 };
 
 const container: Variants = {
@@ -41,6 +44,8 @@ export default function SplitHeading({
   trigger = "view",
   stagger = 0.1,
   srPrefix,
+  eyebrow,
+  eyebrowClassName,
 }: Props) {
   const Comp = motion[as];
   const lines = text.split("\n");
@@ -52,6 +57,15 @@ export default function SplitHeading({
   return (
     <Comp className={className} variants={container} custom={{ delay, stagger }} {...animationProps}>
       {srPrefix && <span className="sr-only">{srPrefix}</span>}
+      {eyebrow && (
+        <motion.span
+          className={cn("t-eyebrow text-gradient mb-4 inline-block", eyebrowClassName)}
+          variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } } }}
+        >
+          {eyebrow}
+          <span className="sr-only">: </span>
+        </motion.span>
+      )}
       {lines.map((l, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
           <motion.span variants={line} className="block will-change-transform">

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, graph, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -20,11 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services">
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return {
-    title: t.meta.servicesTitle,
-    description: t.meta.servicesDescription,
-    alternates: { canonical: localePath(lang, "services"), languages: { "de-CH": localePath("de", "services"), en: localePath("en", "services") } },
-  };
+  return pageMeta({ lang, path: "services", title: t.meta.servicesTitle, description: t.meta.servicesDescription });
 }
 
 export default async function ServicesPage({ params }: PageProps<"/[lang]/services">) {
@@ -130,6 +128,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
       <Process t={t.process} />
 
       <CtaSection lang={lang} t={t.cta} />
+      <JsonLd data={graph(breadcrumbLd(lang, t.nav.home, [{ name: t.nav.services, path: "services" }]))} />
     </>
   );
 }

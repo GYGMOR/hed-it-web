@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, graph, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import ParallaxImage from "@/components/motion/ParallaxImage";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -12,18 +14,14 @@ import WhyStats from "@/components/sections/WhyStats";
 import ButtonLink from "@/components/ui/Button";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { getDictionary } from "@/content";
-import { hasLocale, localePath } from "@/lib/i18n";
+import { hasLocale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return {
-    title: t.meta.aboutTitle,
-    description: t.meta.aboutDescription,
-    alternates: { canonical: localePath(lang, "about"), languages: { "de-CH": localePath("de", "about"), en: localePath("en", "about") } },
-  };
+  return pageMeta({ lang, path: "about", title: t.meta.aboutTitle, description: t.meta.aboutDescription });
 }
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
@@ -144,6 +142,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       </section>
 
       <CtaSection lang={lang} t={t.cta} />
+      <JsonLd data={graph(breadcrumbLd(lang, t.nav.home, [{ name: t.nav.about, path: "about" }]))} />
     </>
   );
 }

@@ -1,0 +1,24 @@
+# hed-it
+
+> hed-it ist ein inhabergeführtes IT-Unternehmen von Joel Hediger mit Sitz an der Kesslergasse 6, 5707 Seengen (Kanton Aargau, Schweiz). hed-it entwickelt Webseiten, Webshops und Web-Apps, betreibt Hosting und Microsoft 365 und bietet SEO, IT-Sicherheit und IT-Support für KMU, Vereine und Selbständige – im Aargau (Seetal, Hallwilersee, Lenzburg, Wohlen, Seon, Aarau) und schweizweit.
+
+- Kontakt: info@hed-it.ch, +41 41 562 34 16, https://hed-it.ch/de/contact/
+- Preise (Festpreise, nicht MWST-pflichtig): Landing Page CHF 1’500, Firmenwebseite CHF 3’500, Web-App ab CHF 8’000, Webshop CHF 12’000, Hosting CHF 189/Jahr, Wartung ab CHF 49/Monat. Vereine 25 % Rabatt, Privatpersonen 50 %.
+- Reaktionszeit Support: unter 4 Stunden. Sprachen: Deutsch, Englisch.
+
+## Leistungen
+
+- [Webdesign & Webentwicklung](https://hed-it.ch/de/services/web/): Webseiten, Webshops und Web-Apps mit React und Next.js
+- [Webhosting, Cloud & Microsoft 365](https://hed-it.ch/de/services/cloud/): Managed Hosting, E-Mail, Backups, Monitoring
+- [SEO & lokale Sichtbarkeit](https://hed-it.ch/de/services/seo/): Technisches SEO, Google Unternehmensprofil, Local SEO
+- [IT-Sicherheit](https://hed-it.ch/de/services/security/): Audits, Zugriffsschutz, revDSG-Compliance
+- [IT-Support & Beratung](https://hed-it.ch/de/services/support/): Support per Ticket, Fernwartung, vor Ort im Aargau
+- [App-Entwicklung](https://hed-it.ch/de/services/apps/): Apps für iOS und Android mit React Native
+
+## Mehr
+
+- [Webdesign & IT im Aargau](https://hed-it.ch/de/webdesign-aargau/)
+- [Festpreis-Rechner: Was kostet eine Webseite?](https://hed-it.ch/de/estimator/)
+- [Referenzen](https://hed-it.ch/de/references/)
+- [Ratgeber](https://hed-it.ch/de/ratgeber/)
+- [Über hed-it](https://hed-it.ch/de/about/)

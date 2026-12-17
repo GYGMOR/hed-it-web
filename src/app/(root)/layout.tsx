@@ -5,13 +5,15 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "hed-it – Webentwicklung, Cloud & IT-Support aus Seengen (AG)",
+  title: "Webdesign & IT-Support im Aargau – hed-it, Seengen",
   description:
-    "hed-it aus Seengen (AG): massgeschneiderte Webseiten und Web-Apps, Cloud & Hosting, SEO, IT-Security und persönlicher IT-Support zum Festpreis.",
+    "Webseite erstellen lassen, Hosting & IT-Support für KMU im Aargau – von hed-it aus Seengen am Hallwilersee. Festpreise ab CHF 1’500.",
   alternates: {
     canonical: "/de/",
-    languages: { "de-CH": "/de/", en: "/en/", "x-default": "/" },
+    languages: { "de-CH": "/de/", en: "/en/", "x-default": "/de/" },
   },
+  // Sprachweiche ohne eigenen Inhalt – der Server leitet «/» direkt auf /de/ um
+  robots: { index: false, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

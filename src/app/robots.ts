@@ -7,6 +7,5 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/de/portal/", "/en/portal/", "/api/"] },
     sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
   };
 }

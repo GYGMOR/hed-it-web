@@ -19,12 +19,14 @@ import { ChevronLink } from "@/components/ui/Button";
 import SectionIntro from "@/components/ui/SectionIntro";
 import { getDictionary } from "@/content";
 import { hasLocale, localePath } from "@/lib/i18n";
+import { faqLd, graph, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return { title: { absolute: t.meta.siteTitle }, description: t.meta.siteDescription };
+  return pageMeta({ lang, path: "", title: t.meta.siteTitle, description: t.meta.siteDescription, absoluteTitle: true });
 }
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
@@ -33,11 +35,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const t = getDictionary(lang);
   const h = t.home;
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: t.faq.items.map((q) => ({ "@type": "Question", name: q.title, acceptedAnswer: { "@type": "Answer", text: q.text } })),
-  };
 
   return (
     <>
@@ -103,7 +100,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <CtaSection lang={lang} t={t.cta} />
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={graph(faqLd(t.faq.items))} />
     </>
   );
 }

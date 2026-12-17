@@ -8,6 +8,8 @@ const services: Service[] = [
     number: "01",
     title: "Web Development",
     heroTitle: "Websites\n*that perform.*",
+    seoTitle: "Custom Websites in Switzerland – from CHF 1,500",
+    seoEyebrow: "Web design & development in Switzerland",
     short: "Custom websites and web apps built with React and Next.js: fast, secure and flawless on every device.",
     intro:
       "From landing pages to complex portals: we build websites and web applications with clean code, short loading times and a design that fits your brand. No site builder, but handcrafted work with state-of-the-art frameworks.",
@@ -40,6 +42,8 @@ const services: Service[] = [
     number: "02",
     title: "Cloud & Hosting",
     heroTitle: "Your infrastructure.\n*Run worry-free.*",
+    seoTitle: "Web Hosting & Microsoft 365 for Swiss SMEs",
+    seoEyebrow: "Web hosting, cloud & Microsoft 365 for SMEs",
     short: "Managed hosting on Hetzner, Microsoft 365 and email: set up, monitored and backed up.",
     intro:
       "Scalable infrastructure on servers in Switzerland and Germany. We set up, monitor and keep your cloud running, so you don’t have to think about it.",
@@ -72,6 +76,8 @@ const services: Service[] = [
     number: "03",
     title: "SEO & Visibility",
     heroTitle: "Get found.\n*By the right people.*",
+    seoTitle: "SEO Switzerland: Get Found on Google & Maps",
+    seoEyebrow: "SEO & local search optimisation",
     short: "Technical SEO, content and Core Web Vitals, so people find you on Google.",
     intro:
       "What good is the most beautiful website if nobody finds it? We make sure you are visible on Google, technically and in terms of content, and show you every month what it achieves.",
@@ -104,6 +110,8 @@ const services: Service[] = [
     number: "04",
     title: "IT Security",
     heroTitle: "Security,\n*before anything happens.*",
+    seoTitle: "IT Security for Swiss SMEs: Audits & Protection",
+    seoEyebrow: "IT security & data protection for SMEs",
     short: "Audits, access control, monitoring and FADP compliance: we close gaps before anyone finds them.",
     intro:
       "Cyber attacks hit SMEs too. We analyse your digital assets, close gaps and set up monitoring before anything happens. Explained in plain language and implemented pragmatically.",
@@ -136,6 +144,8 @@ const services: Service[] = [
     number: "05",
     title: "IT Consulting & Support",
     heroTitle: "Personal advice.\n*Fast help.*",
+    seoTitle: "IT Support for SMEs in Aargau – Reply in < 4 Hours",
+    seoEyebrow: "IT support & IT consulting in Aargau",
     short: "IT strategy, software selection, training and ticket-based support, without agency overhead.",
     intro:
       "Personal IT consulting without agency overhead. You get direct answers, a clear plan and someone who is still there after the project, with a response time of under four hours.",
@@ -168,6 +178,8 @@ const services: Service[] = [
     number: "06",
     title: "Mobile & Apps",
     heroTitle: "Apps that\n*feel native.*",
+    seoTitle: "App Development Switzerland: iOS & Android",
+    seoEyebrow: "App development for iOS & Android",
     short: "Apps for iOS and Android with React Native: one codebase, two platforms.",
     intro:
       "Mobile first is no longer a trend, it’s the standard. We build apps for iOS and Android that feel like native applications and guide you all the way into the App Store.",
@@ -593,26 +605,31 @@ const agb: LegalSection[] = [
 
 const en: Dictionary = {
   meta: {
-    siteTitle: "hed-it – Web development, cloud & IT support from Seengen (Aargau)",
+    siteTitle: "hed-it – Web Design & IT Support in Aargau, Switzerland",
     siteDescription:
-      "hed-it from Seengen in the canton of Aargau: custom websites and web apps, cloud & hosting, SEO, IT security and personal IT support. Fixed prices, Swiss quality.",
-    servicesTitle: "Services",
+      "Websites, hosting and IT support for SMEs in Aargau and across Switzerland – by hed-it from Seengen on Lake Hallwil. Fixed prices from CHF 1,500, replies < 4 h.",
+    servicesTitle: "Services & Prices: Web Design, Hosting, IT Support",
     servicesDescription:
-      "Web development, cloud & hosting, SEO, IT security, IT consulting & support and mobile apps: all hed-it services and fixed prices at a glance.",
-    referencesTitle: "References",
-    referencesDescription: "Selected projects by hed-it: online shops, company websites and web apps for Swiss businesses.",
-    aboutTitle: "About",
-    aboutDescription: "hed-it is an owner-managed IT company from Seengen in the canton of Aargau. Personal, local, Switzerland-wide.",
-    contactTitle: "Contact",
-    contactDescription: "Free first meeting with hed-it in Seengen (Aargau): tell us about your project. We’ll get back to you personally.",
+      "Web design, web hosting, SEO, IT security, IT support and apps for Swiss SMEs – all services with transparent fixed prices. hed-it, Seengen (Aargau).",
+    referencesTitle: "References: Websites & Online Shops from Switzerland",
+    referencesDescription: "Online shops, company websites and web apps that hed-it built for Swiss SMEs – with live links and client testimonials. Take a look.",
+    aboutTitle: "About hed-it – IT Company from Seengen, Aargau",
+    aboutDescription: "hed-it is an owner-managed IT company from Seengen (Aargau): web design, hosting and IT support – personal, local in Aargau and across Switzerland.",
+    contactTitle: "Contact & Quote – hed-it in Seengen, Switzerland",
+    contactDescription: "Free first meeting with hed-it, Kesslergasse 6, 5707 Seengen: request a website, hosting or IT support. We reply within 24 hours.",
     imprintTitle: "Legal notice",
-    privacyTitle: "Privacy",
+    privacyTitle: "Privacy policy",
     agbTitle: "Terms",
-    agbDescription: "General Terms and Conditions of hed-it.",
-    estimatorTitle: "Fixed-price calculator",
-    estimatorDescription: "Configure your web project and see the fixed price live: website, online shop or web app including hosting and maintenance.",
-    checkTitle: "Website check",
-    checkDescription: "Free website check: test your site’s loading speed, mobile friendliness, SEO and accessibility in seconds.",
+    agbDescription: "General Terms and Conditions of hed-it, Seengen (Aargau): services, prices, payment, rights of use and warranty.",
+    estimatorTitle: "How Much Does a Website Cost? Price Calculator",
+    estimatorDescription: "How much does a website cost in Switzerland? Configure a landing page, company website or online shop and see the fixed price instantly – incl. hosting.",
+    checkTitle: "Free Website Check: Test Speed & SEO",
+    checkDescription: "Free website check: test your site’s loading speed, mobile friendliness, SEO and accessibility in seconds – with Google’s own metrics.",
+    regionTitle: "Web Design Aargau – Websites & IT from Seengen",
+    regionDescription:
+      "Web design, hosting and IT support for SMEs in Aargau: Seengen, Lenzburg, Wohlen, Seon, Aarau and the Seetal. Personal, on site, fixed prices from CHF 1,500.",
+    guidesTitle: "Guides: Websites, SEO & IT for SMEs",
+    guidesDescription: "Practical know-how for Swiss SMEs: website costs, data protection checklist, Google Business Profile and more. Our guides are written in German.",
   },
   nav: {
     home: "Home",
@@ -662,7 +679,7 @@ const en: Dictionary = {
     hero: {
       meta: ["IT partner for SMEs", "Seengen, Canton of Aargau"],
       title: "IT that simply\n*works.*",
-      srTitle: "hed-it – web development, cloud and IT support from Seengen: ",
+      srTitle: "hed-it – web design, web development & IT support in Aargau, Switzerland: ",
       text: "Outstanding web development, scalable cloud solutions and first-class support. We guide you from the first idea to stable operation, personally and at a fixed price.",
       primary: "Calculate your project",
       secondary: "Our services",
@@ -812,7 +829,7 @@ const en: Dictionary = {
   },
   services: {
     page: {
-      eyebrow: "Everything from one source",
+      eyebrow: "Web design, hosting & IT support in Switzerland",
       title: "Our\n*services.*",
       text: "From the first idea to ongoing operation: digital excellence for Swiss businesses.",
       combineLabel: "Working together",
@@ -833,12 +850,18 @@ const en: Dictionary = {
       back: "All services",
       price: "Price",
       calculate: "Calculate",
+      local: {
+        label: "Local in Aargau",
+        title: "Personally on site in Aargau",
+        text: "From Seengen we support SMEs in the Seetal, Lenzburg, Wohlen, Seon, Aarau and the whole region.",
+      },
+      guideLabel: "Guide",
     },
     list: services,
   },
   references: {
     page: {
-      eyebrow: "Portfolio",
+      eyebrow: "Web design references from Switzerland",
       title: "Our\n*references.*",
       text: "We turn visions into digital reality. Discover a selection of our latest projects.",
     },
@@ -848,7 +871,7 @@ const en: Dictionary = {
   },
   about: {
     hero: {
-      eyebrow: "About",
+      eyebrow: "About hed-it · IT company from Seengen, Aargau",
       title: "Owner-managed.\n*Personal.*",
       text: "hed-it is an IT company from Seengen in the canton of Aargau. We support businesses, associations and private individuals from the first idea to stable operation: personally, locally and across Switzerland.",
       imageAlt: "Team working together at a computer in a bright office",
@@ -901,7 +924,7 @@ const en: Dictionary = {
       mailSubject: "First meeting request",
     },
     hero: {
-      eyebrow: "Contact",
+      eyebrow: "Contact · hed-it in Seengen, Switzerland",
       title: "Get in\n*touch.*",
       text: "We look forward to hearing about your project. Whether it’s a first idea or a concrete plan: we’ll get back to you personally.",
     },
@@ -957,7 +980,7 @@ const en: Dictionary = {
     agb: { eyebrow: "Legal", title: "General Terms and Conditions", updated: "Valid from 1 January 2025 · As of December 2026 · Swiss law", sections: agb },
   },
   estimator: {
-    eyebrow: "Free & without obligation",
+    eyebrow: "Website cost · free fixed-price calculator",
     title: "Your fixed-price\n*calculator.*",
     text: "Configure your project and the price is calculated live. No hidden costs, with a fixed-price guarantee.",
     sections: {
@@ -1026,7 +1049,7 @@ const en: Dictionary = {
     pdfDate: "Created on",
   },
   check: {
-    eyebrow: "Website check",
+    eyebrow: "Free website check · SEO & speed",
     title: "How good is\n*your website?*",
     text: "Enter your web address. We measure loading speed, mobile friendliness, SEO and accessibility using Google’s tools.",
     placeholder: "your-company.ch",
@@ -1065,6 +1088,8 @@ const en: Dictionary = {
     rights: "All rights reserved.",
     localTime: "Local time Seengen",
     country: "Switzerland",
+    region: "Web design Aargau",
+    guides: "Guides",
   },
   notFound: {
     title: "Page\n*not found.*",

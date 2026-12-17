@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, graph, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import Reveal, { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import BookingCard from "@/components/sections/BookingCard";
@@ -16,11 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/contact">)
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return {
-    title: t.meta.contactTitle,
-    description: t.meta.contactDescription,
-    alternates: { canonical: localePath(lang, "contact"), languages: { "de-CH": localePath("de", "contact"), en: localePath("en", "contact") } },
-  };
+  return pageMeta({ lang, path: "contact", title: t.meta.contactTitle, description: t.meta.contactDescription });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -106,6 +104,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       </section>
 
       <Faq t={t.faq} />
+      <JsonLd data={graph(breadcrumbLd(lang, t.nav.home, [{ name: t.nav.contact, path: "contact" }]))} />
     </>
   );
 }

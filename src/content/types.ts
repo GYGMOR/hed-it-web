@@ -10,6 +10,10 @@ export type Service = {
   title: string;
   /** Titel für die Detailseite, *Akzent* möglich */
   heroTitle: string;
+  /** Google-Titel (max. ~50 Zeichen, ohne « | hed-it») */
+  seoTitle: string;
+  /** Sichtbare Keyword-Dachzeile in der H1, z. B. «Webdesign & Webentwicklung im Aargau» */
+  seoEyebrow: string;
   short: string;
   intro: string;
   /** Preisangabe, z. B. «ab CHF 1’500» */

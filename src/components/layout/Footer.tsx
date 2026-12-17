@@ -19,6 +19,8 @@ export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
       links: [
         { href: localePath(lang, "about"), label: t.nav.about },
         { href: localePath(lang, "references"), label: t.nav.references },
+        { href: localePath(lang, "webdesign-aargau"), label: f.region },
+        { href: localePath(lang, "ratgeber"), label: f.guides },
         { href: localePath(lang, "estimator"), label: t.nav.estimator },
         { href: localePath(lang, "website-check"), label: t.nav.check },
         { href: localePath(lang, "contact"), label: t.nav.contact },
